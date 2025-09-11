@@ -1,0 +1,7 @@
+[project]
+name = "flashnote-cli"
+version = "0.0.0"
+description = "Flash Note CLI (LLM-app)"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
