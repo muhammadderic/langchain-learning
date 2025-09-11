@@ -4,4 +4,7 @@ version = "0.0.0"
 description = "Flash Note CLI (LLM-app)"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "langchain>=1.5.2",
+    "langchain-groq>=1.2.1",
+]
