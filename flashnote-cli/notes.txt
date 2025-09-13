@@ -1,0 +1,25 @@
+HTTP and REST APIs - Study Notes
+
+HTTP (Hypertext Transfer Protocol) is a stateless request-response protocol used between clients (like browsers or CLI tools) and servers.
+Stateless means the server does not remember past requests by default; each request usually carries what it needs (like headers or auth tokens).
+
+Common HTTP Methods:
+- GET: Retrieve data from a server (should not modify server state).
+- POST: Send new data to a server to create a resource or trigger an action.
+- PUT: Replace an existing resource completely.
+- PATCH: Partially update an existing resource.
+- DELETE: Remove a resource.
+
+Status Codes (Groups):
+- 2xx: Success (200 OK, 201 Created)
+- 4xx: Client error, such as bad input or missing auth (400 Bad Request, 401 Unauthorized, 404 Not Found)
+- 5xx: Server error, something failed on the server side (500 Internal Server Error)
+
+REST (Representational State Transfer) is an architectural style for designing networked APIs, often over HTTP.
+Key traits of RESTful APIs:
+- Resource-based URLs (nouns like /notes or /flashcards rather than verbs like /getNotes).
+- Standard HTTP methods map to CRUD (Create, Read, Update, Delete) operations.
+- Representations are commonly JSON.
+
+Rate Limiting:
+APIs often limit how many requests a client can make in a time window (e.g., requests per minute or tokens per minute). Exceeding this usually returns HTTP 429 (Too Many Requests).
