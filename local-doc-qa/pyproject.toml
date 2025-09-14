@@ -4,4 +4,6 @@ version = "0.0.0"
 description = "A local Streamlit Q&A assistant that lets users upload PDFs or text notes, indexes them into a vector store, and answers questions with expandable source citations."
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "python-dotenv>=1.2.4",
+]
