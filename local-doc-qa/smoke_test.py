@@ -1,14 +1,12 @@
 from langchain_groq import ChatGroq
-from config import GROQ_MODEL_NAME, get_groq_api_key
+from config import GROQ_MODEL_NAME, GROQ_API_KEY
 
 
 def main() -> None:
-    api_key = get_groq_api_key()
-
     # Initialize the LangChain chat wrapper around Groq's free-tier model
     llm = ChatGroq(
         model=GROQ_MODEL_NAME,
-        api_key=api_key,
+        api_key=GROQ_API_KEY,
         temperature=0,
         max_tokens=150, # Gives room for thinking + short reply
         reasoning_effort="low",
