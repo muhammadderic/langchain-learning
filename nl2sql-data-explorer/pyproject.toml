@@ -1,0 +1,7 @@
+[project]
+name = "nl2sql-data-explorer"
+version = "0.0.0"
+description = "Natural language to sql data explorer"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
