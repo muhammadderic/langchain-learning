@@ -18,3 +18,19 @@ build/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# SQLite Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# SQLite temporary journal & write-ahead log (WAL) files
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Ignore your entire local data folder (Optional, based on your earlier code)
+data/
