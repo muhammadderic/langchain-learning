@@ -4,4 +4,9 @@ version = "0.0.0"
 description = "Natural language to sql data explorer"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "langchain-core>=1.9.2",
+    "langchain-groq>=1.2.1",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+]
