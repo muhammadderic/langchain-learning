@@ -14,7 +14,7 @@ wheels = [
 [[package]]
 name = "receipt-to-sheet-parser"
 version = "0.0.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "python-dotenv" },
 ]
