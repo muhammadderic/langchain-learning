@@ -4,4 +4,6 @@ version = "0.0.0"
 description = "Extracts vendor, date, line items, and totals from uploaded receipts or invoices into clean, downloadable spreadsheets."
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "python-dotenv>=1.2.4",
+]
