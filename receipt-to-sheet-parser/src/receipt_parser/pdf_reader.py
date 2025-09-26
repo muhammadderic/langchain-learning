@@ -1,7 +1,10 @@
+import logging
 from pathlib import Path
 from typing import BinaryIO
 
 import pdfplumber
+
+logging.getLogger("pdfminer").setLevel(logging.ERROR)
 
 
 class PDFExtractionError(Exception):
