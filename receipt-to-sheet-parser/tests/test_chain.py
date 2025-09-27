@@ -70,3 +70,28 @@ def test_receipt_schema_normalizes_and_validates_fields() -> None:
     assert receipt.line_items[0].line_total == Decimal("43.50")
     assert receipt.line_items[1].line_total == Decimal("-5.00")
     assert receipt.total_amount == Decimal("90.18")
+
+
+def test_receipt_schema_rejects_invalid_constraints() -> None:
+    """Verify validation fails on missing line items, non-positive quantity, or bad currency."""
+    with pytest.raises(ValidationError):
+        ReceiptData(
+            vendor_name="Test Shop",
+            currency="US",  # Invalid 2-letter code
+            line_items=[{"description": "Item A", "quantity": 1, "line_total": "10.00"}],
+            total_amount="10.00",
+        )
+
+    with pytest.raises(ValidationError):
+        ReceiptData(
+            vendor_name="Test Shop",
+            line_items=[{"description": "Item A", "quantity": 0, "line_total": "10.00"}],
+            total_amount="10.00",
+        )
+
+    with pytest.raises(ValidationError):
+        ReceiptData(
+            vendor_name="Test Shop",
+            line_items=[],  # At least one line item is required
+            total_amount="10.00",
+        )
