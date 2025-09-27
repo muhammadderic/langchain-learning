@@ -1,0 +1,72 @@
+from datetime import date
+from decimal import Decimal
+from unittest.mock import patch
+
+import pytest
+from pydantic import ValidationError
+
+from receipt_parser.chain import build_extraction_chain, extract_receipt_data
+from receipt_parser.config import Settings
+from receipt_parser.schemas import LineItem, ReceiptData
+
+
+@pytest.fixture
+def test_settings() -> Settings:
+    """Provide deterministic test settings without requiring a real external API key."""
+    return Settings(
+        groq_api_key="gsk_test_dummy_key_for_unit_tests",
+        groq_model="openai/gpt-oss-20b",
+    )
+
+
+@pytest.fixture
+def sample_receipt_text() -> str:
+    """Representative extracted text from a digital receipt."""
+    return """\
+--- Page 1 ---
+Northbridge Office & Lab Supply Receipt #: REC-2026-0418
+Date: 2026-04-18
+420 Commerce Way, Suite 300, Austin, TX 78701
+Currency: USD
+Payment Method: Corporate Card (*4821)
+USB-C Braided Data Cable (2m) 3 $14.50 $43.50
+Archival Laser Printer Paper (Ream, 500 sheets) 4 $11.25 $45.00
+Subtotal $88.50
+Tax (8%) $7.08
+Total $95.58
+"""
+
+
+def test_receipt_schema_normalizes_and_validates_fields() -> None:
+    """Verify Pydantic coercion, currency normalization, and line item parsing."""
+    receipt = ReceiptData(
+        vendor_name="Northbridge Office & Lab Supply",
+        receipt_number="REC-2026-0418",
+        transaction_date="2026-04-18",
+        currency="usd",
+        line_items=[
+            {
+                "description": "  USB-C Braided Data Cable (2m)  ",
+                "quantity": 3,
+                "unit_price": "14.50",
+                "line_total": "43.50",
+            },
+            LineItem(
+                description="Promotional Discount",
+                quantity=1,
+                unit_price=None,
+                line_total=Decimal("-5.00"),
+            ),
+        ],
+        subtotal="83.50",
+        tax_amount="6.68",
+        total_amount="90.18",
+        payment_method="Corporate Card (*4821)",
+    )
+
+    assert receipt.transaction_date == date(2026, 4, 18)
+    assert receipt.currency == "USD"
+    assert receipt.line_items[0].description == "USB-C Braided Data Cable (2m)"
+    assert receipt.line_items[0].line_total == Decimal("43.50")
+    assert receipt.line_items[1].line_total == Decimal("-5.00")
+    assert receipt.total_amount == Decimal("90.18")
