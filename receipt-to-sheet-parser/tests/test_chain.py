@@ -95,3 +95,9 @@ def test_receipt_schema_rejects_invalid_constraints() -> None:
             line_items=[],  # At least one line item is required
             total_amount="10.00",
         )
+
+
+def test_extract_receipt_data_rejects_empty_text(test_settings: Settings) -> None:
+    """Verify empty or whitespace-only input fails before invoking the chain."""
+    with pytest.raises(ValueError, match="empty text"):
+        extract_receipt_data("   \n\t  ", settings=test_settings)
