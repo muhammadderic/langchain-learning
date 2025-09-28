@@ -101,3 +101,44 @@ def test_extract_receipt_data_rejects_empty_text(test_settings: Settings) -> Non
     """Verify empty or whitespace-only input fails before invoking the chain."""
     with pytest.raises(ValueError, match="empty text"):
         extract_receipt_data("   \n\t  ", settings=test_settings)
+
+
+class _FakeStructuredChain:
+    def __init__(self, output: ReceiptData) -> None:
+        self._output = output
+        self.last_input: dict[str, str] | None = None
+
+    def invoke(self, payload: dict[str, str]) -> ReceiptData:
+        self.last_input = payload
+        return self._output
+
+
+def test_build_extraction_chain_and_invoke_mocked(
+    test_settings: Settings,
+    sample_receipt_text: str,
+) -> None:
+    """Verify extraction pipeline invocation and return contract with a fake runnable."""
+    expected = ReceiptData(
+        vendor_name="Northbridge Office & Lab Supply",
+        receipt_number="REC-2026-0418",
+        transaction_date=date(2026, 4, 18),
+        currency="USD",
+        line_items=[
+            LineItem(
+                description="USB-C Braided Data Cable (2m)",
+                quantity=Decimal("3"),
+                unit_price=Decimal("14.50"),
+                line_total=Decimal("43.50"),
+            ),
+        ],
+        total_amount=Decimal("43.50"),
+    )
+
+    fake_chain = _FakeStructuredChain(expected)
+
+    with patch("receipt_parser.chain.build_extraction_chain", return_value=fake_chain):
+        result = extract_receipt_data(sample_receipt_text, settings=test_settings)
+
+    assert result == expected
+    assert fake_chain.last_input is not None
+    assert "Northbridge Office & Lab Supply" in fake_chain.last_input["receipt_text"]
