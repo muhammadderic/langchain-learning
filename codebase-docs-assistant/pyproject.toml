@@ -1,0 +1,7 @@
+[project]
+name = "codebase-docs-assistant"
+version = "0.0.0"
+description = "Takes a local folder path or public Git URL, indexes the codebase, and generates README.md drafts or module walkthroughs."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
