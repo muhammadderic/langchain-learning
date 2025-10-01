@@ -5,3 +5,6 @@ description = "Takes a local folder path or public Git URL, indexes the codebase
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/"]
