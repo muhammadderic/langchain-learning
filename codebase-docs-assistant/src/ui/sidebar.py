@@ -74,7 +74,6 @@ def render_sidebar(tmp_repos_dir: str = "tmp_repos") -> SidebarSelection:
                                 tmp_root=tmp_repos_dir,
                                 cleanup_after=cleanup_after,
                             )
-                            # Track cloned path when kept in tmp_repos/
                             if not cleanup_after:
                                 repo_slug = (
                                     cleaned_input.rstrip("/")

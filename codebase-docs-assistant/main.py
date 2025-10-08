@@ -10,6 +10,7 @@ from src.generation.retriever import generate_with_retrieval
 from src.ui.metrics import render_metrics
 from src.ui.preview import render_markdown_preview
 from src.ui.sidebar import render_sidebar
+from src.ui.themes import DEFAULT_THEME_KEY, THEMES, inject_theme
 
 
 def main() -> None:
@@ -18,6 +19,12 @@ def main() -> None:
         page_title="Repository Documentation & Code-Understanding Assistant",
         layout="wide",
     )
+
+    # Inject the active theme before any widget renders so the stylesheet
+    # applies to every element in this run. DEFAULT_THEME_KEY in themes.py
+    # is the single source of truth — no runtime switching.
+    inject_theme(THEMES[DEFAULT_THEME_KEY])
+
     st.title("Repository Documentation & Code-Understanding Assistant")
     st.caption("Powered by LangChain, Groq (`openai/gpt-oss-20b`), Chroma, and Streamlit.")
 

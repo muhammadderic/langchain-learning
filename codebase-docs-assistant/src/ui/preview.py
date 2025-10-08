@@ -24,4 +24,9 @@ def render_markdown_preview(result: GenerationResult | None) -> None:
         mime="text/markdown",
     )
 
+    # Wrap st.code in a card container so the Markdown reads as a document
+    # surface rather than a raw dump. Styling comes from --code-bg and
+    # --border-strong, so it adapts to whichever theme DEFAULT_THEME_KEY selects.
+    st.markdown('<div class="md-preview-card">', unsafe_allow_html=True)
     st.code(result.markdown, language="markdown")
+    st.markdown("</div>", unsafe_allow_html=True)
