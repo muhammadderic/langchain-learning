@@ -5,6 +5,7 @@ description = "Multi-Stage Article & Lecture Study Companion"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "langchain-chroma>=1.2.0",
     "langchain-core>=1.9.4",
     "langchain-groq>=1.2.1",
     "langchain-text-splitters>=1.2.0",
