@@ -9,7 +9,7 @@ from typing import Literal
 
 from src.guardrails.budget_gate import RouteStrategy
 from src.ingestion.base import SourceDocument, SourceKind
-from src.c.db import get_connection
+from src.persistence.db import get_connection
 from src.pipelines.schemas import DifficultyLevel, FlashcardQuizItem, GlossaryTerm, StudyBundle, SummaryOutput
 
 
